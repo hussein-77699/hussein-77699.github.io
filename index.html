@@ -42,9 +42,22 @@ dialog#projectModal::backdrop{background:rgba(0,0,0,.7)}
 .chips span{display:inline-block;background:#123a5c;border:1px solid #1f567e;border-radius:20px;padding:4px 14px;margin:4px 2px;font-size:15px}
 footer{border-top:1px solid #1b4566;margin-top:56px;padding:28px 0;color:var(--muted);text-align:center}
 footer a{color:var(--teal)}
+
+:root{transition:background .4s,color .4s}
+[data-theme="light"]{--bg:#f4f8fb;--card:#ffffff;--text:#0b2b47;--muted:#4b6478;--teal:#0a7c74}
+[data-theme="light"] body{background:var(--bg);color:var(--text)}
+.toolbar{position:fixed;top:14px;inset-inline-end:14px;z-index:50;display:flex;gap:8px}
+.toolbar button{background:var(--card);color:var(--text);border:1px solid var(--teal);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;transition:transform .2s}
+.toolbar button:hover{transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+dialog#projectModal{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+.hero{animation:fadeDown .9s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 </style>
 </head>
-<body><div class="wrap">
+<body><div class="toolbar"><button id="themeBtn" aria-label="Theme">☀️</button><button id="langBtn">EN</button></div><div class="wrap">
 <nav><b>حسين الزبيري</b><div>
 <a href="#projects">المشاريع</a><a href="#skills">المهارات</a><a href="#education">التعليم</a><a href="#contact">تواصل</a>
 <a href="https://github.com/hussein-77699">GitHub</a><a href="https://www.linkedin.com/in/hussein-alzubyri-172866418/">LinkedIn</a></div></nav>
@@ -142,5 +155,42 @@ document.querySelectorAll('[data-project]').forEach(card=>{
   card.addEventListener('keydown',e=>{if(e.key==='Enter')open();});
 });
 document.getElementById('projectModal').addEventListener('click',e=>{if(e.target.id==='projectModal')e.target.close();});
+</script>
+
+<script>
+const PROJECTS_EN={"yemenbus": {"title": "YemenBus — Smart Bus System", "desc": "Graduation project: a complete smart transport system connecting passengers, drivers and management with live GPS bus tracking.", "features": ["Live bus tracking on the map via GPS", "Routes, stations and trip schedules management", "Ticket booking with a QR code per ticket", "Card and ticket scanning on boarding", "Admin dashboard, passenger app and driver app", "MySQL database, PHP server and Arduino"]}, "nova-player": {"title": "NOVA PLAYER — Android Video Player", "desc": "A professional Android video player with Arabic/English UI; three releases shipped after testing on a real device.", "features": ["Local video library organized by folders", "Advanced gesture player with long-press speed", "External SRT/VTT subtitles", "Hidden vault protected by fingerprint or password", "Smart notifications for newly added videos", "Playlists, favorites and watch history"]}, "baseera-ai": {"title": "Baseera AI — Smart Visual Assistant", "desc": "An on-device visual assistant that works fully offline with no API keys, helping visually impaired users know what is around them.", "features": ["Object recognition with confidence score", "OCR text reading from images", "Barcode and QR scanning", "Arabic and English text-to-speech", "Local history with search, favorites and stats", "ML Kit models bundled inside the app"]}, "shifa-clinic": {"title": "Shifa — Medical Clinic Management", "desc": "A complete clinic management system running locally on XAMPP, covering the workflow from appointment booking to invoice and reports.", "features": ["Four roles with real permissions: admin, reception, doctor, patient", "Appointment booking that prevents conflicts", "Visits, diagnosis and multi-drug prescriptions", "Invoices with partial and full payments", "Reports with CSV export and printing", "15 linked tables, passed 30 automated tests"]}, "school-system": {"title": "Smart School Management System", "desc": "A web system to manage the school and track students, teachers, attendance and grades from one dashboard.", "features": ["Students, teachers and classes management", "Daily attendance tracking", "Grades entry and progress tracking", "Admin dashboard", "Login with role-based permissions", "Full MySQL database integration"]}, "technova": {"title": "TECHNOVA — IT Workplace Simulator", "desc": "A career training platform simulating real work in an IT company, from the first task to promotion to manager.", "features": ["14 companies and 14 IT specialties", "Realistic work tasks and support tickets", "Interactive hands-on labs", "Rubric-based scoring", "Promotions from intern to IT manager", "Offline Android version"]}, "fullstack-academy": {"title": "Full Stack Developer Academy", "desc": "An interactive Arabic academy to learn web development from zero to professional, with a live code editor and auto-grading.", "features": ["13 levels and 36 graded lessons", "HTML/CSS/JavaScript editor with live preview", "Auto-graded exercises and quizzes", "Graded applied projects", "Independent Developer Mode without ready solutions", "Offline Android version"]}};
+const STATIC=[["حسين عبدالملك حسين الزبيري", "Hussein Abdulmalik Hussein Alzubyri"], ["مهندس برمجيات | مطوّر Full Stack وتطبيقات أندرويد", "Software Engineer | Full Stack Web & Android Developer"], ["خريج علوم حاسوب من جامعة آزال للعلوم والتكنولوجيا بمعدل 97%. أبني أنظمة ويب وتطبيقات أندرويد كاملة من قاعدة البيانات حتى واجهة المستخدم: نظام نقل ذكي بتتبع GPS، تطبيقات Flutter قابلة للتثبيت، مساعد ذكاء اصطناعي يعمل دون إنترنت، وأنظمة إدارة للعيادات والمدارس.", "Computer Science graduate from Azal University with a 97% GPA. I build complete web systems and Android apps from database to UI: a GPS smart transport system, installable Flutter apps, an offline AI assistant, and clinic and school management systems."], ["اطلب CV (ATS English)", "Request CV (ATS English)"], ["اطلب CV (عربي مصمم)", "Request CV (Designed Arabic)"], ["المعدل الجامعي", "University GPA"], ["مشاريع كاملة", "Complete projects"], ["نسخ منشورة من NOVA PLAYER", "NOVA PLAYER releases"], ["اختبارًا آليًا ناجحًا في نظام شفاء", "automated tests passed in Shifa"], ["المشاريع", "Projects"], ["كل مشروع منتج كامل قابل للتشغيل، وليس واجهة تجريبية. اضغط أي مشروع لعرض تفاصيله وصوره كاملة.", "Every project is a complete working product, not a demo UI. Tap any project to see its full details and photos."], ["المهارات التقنية", "Technical Skills"], ["التعليم والشهادات", "Education & Courses"], ["بكالوريوس علوم الحاسوب — جامعة آزال للعلوم والتكنولوجيا (2022 – 2026)، المعدل 97%.", "BSc Computer Science — Azal University for Science and Technology (2022–2026), GPA 97%."], ["دورات: أساسيات Python · تطوير الويب HTML/CSS/JavaScript · Git & GitHub · SQL · ICDL.", "Courses: Python basics · Web development HTML/CSS/JavaScript · Git & GitHub · SQL · ICDL."], ["اللغات: العربية (الأم) · الإنجليزية (جيد تقنيًا).", "Languages: Arabic (native) · English (good technical)."], ["اضغط لعرض التفاصيل والصور ←", "Tap for details & photos →"], ["أهم المميزات", "Key Features"], ["عرض الكود على GitHub", "View code on GitHub"]];
+let lang=localStorage.getItem('lang')||'ar';
+let theme=localStorage.getItem('theme')||'dark';
+function applyTheme(){document.documentElement.dataset.theme=theme;document.getElementById('themeBtn').textContent=theme==='dark'?'☀️':'🌙';localStorage.setItem('theme',theme);}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';
+  document.querySelectorAll('h1,h2,h3,p,span,div,a,li').forEach(el=>{
+    if(el.children.length===0){
+      const t=el.textContent.trim();
+      for(const [ar,en] of STATIC){ if(t===(lang==='en'?ar:en)){el.textContent=lang==='en'?en:ar;break;} }
+    }
+  });
+  localStorage.setItem('lang',lang);
+}
+document.getElementById('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+document.getElementById('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang();};
+// bilingual modal override
+document.querySelectorAll('[data-project]').forEach(card=>{
+  card.addEventListener('click',()=>{
+    if(lang!=='en')return;
+    const p=PROJECTS_EN[card.dataset.project]; if(!p)return;
+    setTimeout(()=>{
+      document.getElementById('mTitle').textContent=p.title;
+      document.getElementById('mDesc').textContent=p.desc;
+      document.getElementById('mFeatures').innerHTML=p.features.map(f=>'<li>'+f+'</li>').join('');
+    },0);
+  });
+});
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.12});
+document.querySelectorAll('.card,section').forEach(el=>{el.classList.add('reveal');io.observe(el);});
+applyTheme(); if(lang==='en')applyLang();
 </script>
 </body></html>
